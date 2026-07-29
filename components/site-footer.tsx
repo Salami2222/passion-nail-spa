@@ -1,4 +1,5 @@
 import { Phone, MapPin } from "lucide-react"
+import { FaFacebookF } from "react-icons/fa"
 
 export function SiteFooter() {
   return (
@@ -20,6 +21,16 @@ export function SiteFooter() {
           >
             <Phone className="h-4 w-4" />
             (301) 736-0001
+          </a>
+          <a
+            href="https://www.facebook.com/KimsPassionateNails"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 transition-colors hover:text-primary"
+            aria-label="Facebook"
+          >
+            <FaFacebookF className="h-4 w-4" />
+            Facebook
           </a>
           <span className="inline-flex items-center gap-2">
             <MapPin className="h-4 w-4" />

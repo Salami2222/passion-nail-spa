@@ -78,6 +78,19 @@ export function Gallery() {
           </a>{" "}
           and bring your inspiration — we&apos;ll make it happen.
         </p>
+
+        <p className="mt-2 text-center text-sm text-muted-foreground">
+          Check out more nail designs on our{" "}
+          <a
+            href="https://www.facebook.com/KimsPassionateNails"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-primary underline-offset-4 hover:underline"
+          >
+            Facebook page
+          </a>
+          .
+        </p>
       </div>
     </section>
   )
