@@ -1,6 +1,7 @@
 "use client"
 
 import { useSyncExternalStore } from "react"
+import { HOLIDAY_NOTE } from "@/data/business"
 import { getStatus, salonNow, weekTable } from "@/lib/hours"
 
 function subscribe(tick: () => void) {
@@ -20,12 +21,16 @@ function useMinute() {
   return useSyncExternalStore<number | null>(subscribe, minute, () => null)
 }
 
-export function OpenStatus({ className = "" }: { className?: string }) {
+/** Set `note` to false where HOLIDAY_NOTE is already on show nearby. */
+export function OpenStatus({ className = "", note = true }: { className?: string; note?: boolean }) {
   const now = useMinute()
   const status = now === null ? null : getStatus(new Date(now * 60_000))
   return (
     <p className={`status ${className}`} data-state={status?.state}>
-      {status?.label ?? "Open seven days a week"}
+      <span>
+        {status?.label ?? "Open seven days a week"}
+        {note && status?.holiday && <span className="block text-balance text-base font-normal">{HOLIDAY_NOTE}</span>}
+      </span>
     </p>
   )
 }

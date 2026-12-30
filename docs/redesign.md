@@ -38,16 +38,19 @@ Left out on purpose:
 
 There are no pedicure, lash, waxing or salon interior photos in the archive that could be used, so those services are shown in words.
 
-## Please confirm with the owner
+## Confirmed by the site owner, December 30, 2026
 
-1. **The name.** This site says "Passion Nail Spa". The salon's printed menu, its promo graphics and at least one online directory say "Passion **Nails** Spa". Google rewards an exact match, so use whichever is on the storefront and the Google Business Profile.
-2. **Hours**, including holidays. They came from the old site and could not be checked elsewhere.
-3. **Salena.** The site credits Salena as the nail artist, based on the lettering on the original photos and the promo graphics. Confirm this, and that Salena is happy to be named. Salena has agreed to the lettering being removed, as confirmed by the site owner on December 30, 2026.
-4. **Photo permission** from Salena and clients for website use.
-5. **What is included** in the Deluxe Spa Manicure and Paradise Pedicure. The site says to ask.
-6. **"Women, men and kids are all welcome"** comes from the menu cover ("For Ladies & Gentlemen") and the children's services.
-7. **Which cards or payment types** are accepted. The site only says payment is in person.
-8. **The domain.** Search tags use `passion-nail-spa.vercel.app`, the address on the GitHub repository.
+- The name is **Passion Nails Spa**.
+- Hours stay the same on holidays, with a note that holidays can affect them.
+- Salena is the nail artist, may be named, and agreed to the lettering being removed.
+- The clients pictured consented to their photos being used.
+
+## Still worth checking
+
+1. **What is included** in the Deluxe Spa Manicure and Paradise Pedicure. The site says to ask.
+2. **"Women, men and kids are all welcome"** comes from the menu cover ("For Ladies & Gentlemen") and the children's services.
+3. **Which cards or payment types** are accepted. The site only says payment is in person.
+4. **The domain.** Search tags use `passion-nail-spa.vercel.app`, the address on the GitHub repository.
 
 Worth adding when available: original full-size photos, interior and pedicure photos, starting prices, and the link to the Google reviews.
 

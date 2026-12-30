@@ -1,6 +1,6 @@
-# Passion Nail Spa
+# Passion Nails Spa
 
-The website for Passion Nail Spa, 5756 Silver Hill Rd, District Heights, MD.
+The website for Passion Nails Spa, 5756 Silver Hill Rd, District Heights, MD.
 Built with Next.js, TypeScript and Tailwind CSS. Everything merged to `main`
 deploys automatically.
 
@@ -32,8 +32,9 @@ export const SPECIAL_HOURS: Record<string, Hours> = {
 }
 ```
 
-On a major holiday with no entry, the site says "Holiday hours may differ
-today. Call first." It never guesses that the salon is open.
+Holidays with no entry keep the normal hours. On major holidays the open/closed
+sign adds "Holidays can affect our hours, so please call first." The same note
+sits under the hours all year. Change its wording with `HOLIDAY_NOTE`.
 
 ### Adding a photo
 

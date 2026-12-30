@@ -5,7 +5,7 @@
  */
 
 export const BUSINESS = {
-  name: "Passion Nail Spa",
+  name: "Passion Nails Spa",
   phone: "(301) 736-0001",
   phoneHref: "tel:+13017360001",
   phoneE164: "+1-301-736-0001",
@@ -15,7 +15,7 @@ export const BUSINESS = {
   zip: "20747",
   facebook: "https://www.facebook.com/KimsPassionateNails",
   directions:
-    "https://www.google.com/maps/dir/?api=1&destination=Passion+Nail+Spa%2C+5756+Silver+Hill+Rd%2C+District+Heights%2C+MD+20747",
+    "https://www.google.com/maps/dir/?api=1&destination=Passion+Nails+Spa%2C+5756+Silver+Hill+Rd%2C+District+Heights%2C+MD+20747",
   timeZone: "America/New_York",
 } as const
 
@@ -41,7 +41,10 @@ export const WEEK: Hours[] = [
  * One-off changes, by date. Example:
  *   "2027-11-25": null,                               closed all day
  *   "2027-12-24": { open: "09:00", close: "15:00" },  short day
- * On a major holiday with no entry here, the site asks people to call first
- * instead of claiming the salon is open.
+ * Holidays with no entry here keep the normal hours. On those days the
+ * open/closed sign adds HOLIDAY_NOTE.
  */
 export const SPECIAL_HOURS: Record<string, Hours> = {}
+
+/** Shown with the opening hours all year. */
+export const HOLIDAY_NOTE = "Holidays can affect our hours, so please call first."

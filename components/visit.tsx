@@ -1,5 +1,5 @@
 import { HoursTable, OpenStatus } from "@/components/open-status"
-import { BUSINESS } from "@/data/business"
+import { BUSINESS, HOLIDAY_NOTE } from "@/data/business"
 
 export function Visit() {
   return (
@@ -25,9 +25,9 @@ export function Visit() {
 
         <div className="visit-grid">
           <div>
-            <OpenStatus className="text-xl" />
+            <OpenStatus className="text-xl" note={false} />
             <HoursTable />
-            <p className="mt-4 max-w-[30rem]">Holiday hours can change. Call before a special trip.</p>
+            <p className="mt-4 max-w-[30rem] text-balance">{HOLIDAY_NOTE}</p>
           </div>
           <dl className="visit-notes">
             <div>

@@ -2,7 +2,12 @@ import { BUSINESS, SPECIAL_HOURS, WEEK, type Hours } from "../data/business.ts"
 
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
 
-export type Status = { state: "open" | "closing" | "closed" | "holiday"; label: string }
+export type Status = {
+  state: "open" | "closing" | "closed"
+  label: string
+  /** The day in the label is a major holiday without its own entry in SPECIAL_HOURS. */
+  holiday: boolean
+}
 
 const toMinutes = (time: string) => {
   const [h, m] = time.split(":").map(Number)
@@ -47,7 +52,7 @@ function easter(year: number) {
   return `${Math.floor(n / 31)}-${(n % 31) + 1}`
 }
 
-/** Days when many salons keep different hours. */
+/** Days when it is worth reminding people to call first. */
 export function isHoliday(date: Date) {
   const month = date.getUTCMonth() + 1
   const day = date.getUTCDate()
@@ -62,41 +67,37 @@ export function isHoliday(date: Date) {
   )
 }
 
-function hoursOn(date: Date): { hours: Hours; confirmed: boolean } {
-  if (key(date) in SPECIAL_HOURS) return { hours: SPECIAL_HOURS[key(date)], confirmed: true }
-  return { hours: WEEK[date.getUTCDay()], confirmed: !isHoliday(date) }
+function hoursOn(date: Date): { hours: Hours; holiday: boolean } {
+  if (key(date) in SPECIAL_HOURS) return { hours: SPECIAL_HOURS[key(date)], holiday: false }
+  return { hours: WEEK[date.getUTCDay()], holiday: isHoliday(date) }
 }
 
 export function getStatus(now: Date): Status {
   const { date, minutes } = salonNow(now)
   const today = hoursOn(date)
 
-  if (!today.confirmed) return { state: "holiday", label: "Holiday hours may differ today. Call first." }
-
   if (today.hours) {
     const open = toMinutes(today.hours.open)
     const close = toMinutes(today.hours.close)
-    if (minutes < open) return { state: "closed", label: `Closed now. Opens at ${formatTime(today.hours.open)}` }
+    const { holiday } = today
+    if (minutes < open) {
+      return { state: "closed", label: `Closed now. Opens at ${formatTime(today.hours.open)}`, holiday }
+    }
     if (minutes < close) {
       return close - minutes <= 60
-        ? { state: "closing", label: `Open, closing at ${formatTime(today.hours.close)}. Call before you come` }
-        : { state: "open", label: `Open now until ${formatTime(today.hours.close)}` }
+        ? { state: "closing", label: `Open, closing at ${formatTime(today.hours.close)}. Call before you come`, holiday }
+        : { state: "open", label: `Open now until ${formatTime(today.hours.close)}`, holiday }
     }
   }
 
   for (let ahead = 1; ahead <= 7; ahead++) {
     const next = new Date(date.getTime() + ahead * 86_400_000)
-    const { hours, confirmed } = hoursOn(next)
+    const { hours, holiday } = hoursOn(next)
     if (!hours) continue
     const day = ahead === 1 ? "tomorrow" : DAYS[next.getUTCDay()]
-    return {
-      state: "closed",
-      label: confirmed
-        ? `Closed now. Opens ${day} at ${formatTime(hours.open)}`
-        : `Closed now. Holiday hours may differ ${day}`,
-    }
+    return { state: "closed", label: `Closed now. Opens ${day} at ${formatTime(hours.open)}`, holiday }
   }
-  return { state: "closed", label: "Closed now" }
+  return { state: "closed", label: "Closed now", holiday: false }
 }
 
 /** Groups matching days for display: Monday to Friday, Saturday, Sunday. */

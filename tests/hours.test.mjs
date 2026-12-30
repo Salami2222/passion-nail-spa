@@ -25,10 +25,15 @@ test("Friday, Saturday and Sunday nights point at the right next opening", () =>
   assert.equal(label("2027-01-17T22:00:00Z"), "Closed now. Opens tomorrow at 10 AM")
 })
 
-test("never claims to be open on a holiday without confirmed hours", () => {
-  assert.equal(getStatus(new Date("2027-12-25T18:00:00Z")).state, "holiday")
-  assert.equal(getStatus(new Date("2027-11-25T18:00:00Z")).state, "holiday")
-  assert.equal(label("2027-12-24T03:00:00Z"), "Closed now. Holiday hours may differ tomorrow")
+test("keeps normal hours on a holiday and flags it", () => {
+  const newYear = getStatus(new Date("2027-01-01T18:00:00Z"))
+  assert.deepEqual(newYear, { state: "open", label: "Open now until 8 PM", holiday: true })
+  assert.equal(getStatus(new Date("2027-01-12T18:00:00Z")).holiday, false)
+})
+
+test("flags a holiday the night before", () => {
+  const eve = getStatus(new Date("2027-11-25T03:00:00Z"))
+  assert.deepEqual(eve, { state: "closed", label: "Closed now. Opens tomorrow at 10 AM", holiday: true })
 })
 
 test("knows the moving holidays", () => {
@@ -37,11 +42,12 @@ test("knows the moving holidays", () => {
   for (const iso of ["2027-03-21", "2027-05-24", "2027-09-13", "2027-11-18"]) assert.ok(!day(iso), iso)
 })
 
-test("special hours win over the normal week and the holiday warning", () => {
+test("special hours win over the normal week and the holiday note", () => {
   SPECIAL_HOURS["2027-12-24"] = { open: "09:00", close: "15:00" }
   SPECIAL_HOURS["2027-12-25"] = null
   try {
     assert.equal(label("2027-12-24T15:00:00Z"), "Open now until 3 PM")
+    assert.equal(getStatus(new Date("2027-12-24T15:00:00Z")).holiday, false)
     assert.equal(label("2027-12-24T21:00:00Z"), "Closed now. Opens Sunday at 11 AM")
   } finally {
     delete SPECIAL_HOURS["2027-12-24"]

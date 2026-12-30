@@ -7,7 +7,7 @@ import "./globals.css"
 const gloock = Gloock({ subsets: ["latin"], weight: "400", variable: "--font-gloock", display: "swap" })
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree", display: "swap" })
 
-const title = "Passion Nail Spa | Nail Salon in District Heights, MD"
+const title = "Passion Nails Spa | Nail Salon in District Heights, MD"
 const description =
   "Nail salon on Silver Hill Rd in District Heights, MD. Manicures, pedicures, acrylics and custom nail art. Walk in seven days a week or call (301) 736-0001."
 
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/" },
-  openGraph: { title, description, url: "/", siteName: "Passion Nail Spa", locale: "en_US", type: "website" },
+  openGraph: { title, description, url: "/", siteName: "Passion Nails Spa", locale: "en_US", type: "website" },
   twitter: { card: "summary_large_image", title, description },
 }
 

@@ -346,8 +346,7 @@
     background: #7be0a5;
     opacity: 1;
   }
-  .status[data-state="closing"]::before,
-  .status[data-state="holiday"]::before {
+  .status[data-state="closing"]::before {
     background: #ffcf5c;
     opacity: 1;
   }

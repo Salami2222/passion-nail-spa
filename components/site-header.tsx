@@ -24,7 +24,7 @@ export function SiteHeader() {
   return (
     <header className="site-header" data-scrolled={scrolled || undefined}>
       <div className="wrap flex h-full items-center justify-between gap-4">
-        <a href="#top" className="-m-2 p-2" aria-label="Passion Nail Spa, back to top">
+        <a href="#top" className="-m-2 p-2" aria-label="Passion Nails Spa, back to top">
           <Wordmark className="h-[2.750rem] w-auto lg:h-[3.250rem]" />
         </a>
 

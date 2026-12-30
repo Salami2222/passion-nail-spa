@@ -1,6 +1,6 @@
 import { NAV } from "@/components/nav"
 import { Wordmark } from "@/components/wordmark"
-import { BUSINESS } from "@/data/business"
+import { BUSINESS, HOLIDAY_NOTE } from "@/data/business"
 import { SHADES } from "@/data/portfolio"
 import { weekTable } from "@/lib/hours"
 
@@ -42,6 +42,7 @@ export function SiteFooter() {
                 {row.label}, {row.time}
               </span>
             ))}
+            <span className="mt-3 block max-w-[17rem]">{HOLIDAY_NOTE}</span>
           </p>
           <nav aria-label="Footer">
             <ul>
