@@ -1,33 +1,66 @@
-# passion-nail-spa
+# Passion Nail Spa
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [v0](https://v0.app).
+The website for Passion Nail Spa, 5756 Silver Hill Rd, District Heights, MD.
+Built with Next.js, TypeScript and Tailwind CSS. Everything merged to `main`
+deploys automatically.
 
-## Built with v0
+The repository is also linked to a
+[v0 project](https://v0.app/chat/projects/prj_D7JN6g85C5PeqXiigj0fp8hF3nji).
+Changes made there are pushed straight to this repository.
 
-This repository is linked to a [v0](https://v0.app) project. You can continue developing by visiting the link below -- start new chats to make changes, and v0 will push commits directly to this repo. Every merge to `main` will automatically deploy.
+## Changing things
 
-[Continue working on v0 →](https://v0.app/chat/projects/prj_D7JN6g85C5PeqXiigj0fp8hF3nji)
+| To change | Edit |
+| --- | --- |
+| Phone, address, Facebook link | `data/business.ts` |
+| Weekly hours | `WEEK` in `data/business.ts` |
+| Holiday or one-day hours | `SPECIAL_HOURS` in `data/business.ts` |
+| Services and their descriptions | `data/services.ts` |
+| Photos, names, filters and polish colors | `data/portfolio.ts` |
 
-## Getting Started
+Hours, phone and address feed the page, the open/closed sign and the data
+Google reads, so each is changed in one place only.
 
-First, run the development server:
+### Holiday hours
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
+Add a line with the date. `null` means closed.
+
+```ts
+export const SPECIAL_HOURS: Record<string, Hours> = {
+  "2027-11-25": null,
+  "2027-12-24": { open: "09:00", close: "15:00" },
+}
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+On a major holiday with no entry, the site says "Holiday hours may differ
+today. Call first." It never guesses that the salon is open.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Adding a photo
 
-## Learn More
+1. Put the original in `assets/facebook-previews/`. Bigger is better: the
+   current ones are only 414 pixels wide, which limits how large they can be shown.
+2. Add an entry at the end of `PORTFOLIO` in `data/portfolio.ts` with the next number.
+3. Run `npm run photos` (Node 22.18 or newer) and commit the new files.
 
-To learn more, take a look at the following resources:
+Never reuse a number. Customers read them out, and shared links point to them.
+If larger originals become available, also raise `WIDTHS` in
+`lib/image-loader.ts` and the sizes in `next.config.mjs`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-- [v0 Documentation](https://v0.app/docs) - learn about v0 and how to use it.
+### Moving to a custom domain
+
+Set `NEXT_PUBLIC_SITE_URL` (for example `https://www.example.com`) in the
+Vercel project settings and redeploy. Search and sharing links follow it.
+
+## Commands
+
+```bash
+npm run dev        # local site at http://localhost:3000
+npm run build      # production build
+npm run typecheck
+npm run lint
+npm test           # opening-hours logic
+npm run photos     # rebuild web photos from the originals
+```
+
+The audit, design rationale, photo selection and owner checklist are in
+[docs/redesign.md](docs/redesign.md).

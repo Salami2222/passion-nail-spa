@@ -1,131 +1,72 @@
-import {
-  Hand,
-  Footprints,
-  Gem,
-  Paintbrush,
-  Sparkles,
-  Scissors,
-  Eye,
-  Baby,
-} from "lucide-react"
+import { SetTile } from "@/components/set-tile"
+import { BUSINESS } from "@/data/business"
+import { SERVICES } from "@/data/services"
 
-const SERVICES = [
-  {
-    icon: Hand,
-    title: "Manicures",
-    description:
-      "Regular, gel, and deluxe manicures with shaping, cuticle grooming, massage, and long-lasting polish.",
-    items: ["Classic Manicure", "Gel Manicure", "Deluxe Spa Manicure"],
-  },
-  {
-    icon: Footprints,
-    title: "Pedicures",
-    description:
-      "From basic spa care to our organic deluxe ritual with hot stone massage, masks, and hot towel wraps.",
-    items: ["Spa Pedicure", "Paradise Pedicure", "Organic Deluxe Pedicure"],
-  },
-  {
-    icon: Gem,
-    title: "Custom Acrylics",
-    description:
-      "Full sets and fill-ins in classic, color, ombré, and pink & white — shaped exactly how you like them.",
-    items: ["Acrylic Full Set & Fill", "Color Acrylic", "Ombré / Pink & White"],
-  },
-  {
-    icon: Paintbrush,
-    title: "Nail Art & Design",
-    description:
-      "Hand-painted art, French tips, 3D details, charms, and crystals tailored to your inspiration.",
-    items: ["Custom Nail Art", "French Tip Design", "3D & Jeweled Accents"],
-  },
-  {
-    icon: Sparkles,
-    title: "Finishes & Add-Ons",
-    description:
-      "Elevate any set with specialty finishes and pampering add-on treatments.",
-    items: ["Chrome", "Cat Eye", "Paraffin Wrap"],
-  },
-  {
-    icon: Eye,
-    title: "Beauty Care",
-    description:
-      "Complete your look with lash extensions and precise waxing services.",
-    items: ["Eyelash Extensions", "Facial Waxing", "Brow Shaping"],
-  },
-  {
-    icon: Scissors,
-    title: "Waxing",
-    description:
-      "Gentle, professional waxing for smooth, clean results from brows to bikini.",
-    items: ["Eyebrow & Lip", "Chin & Full Face", "Bikini"],
-  },
-  {
-    icon: Baby,
-    title: "Children's Services",
-    description:
-      "Sweet, gentle manicures and pedicures for our youngest guests (ages 10 & under).",
-    items: ["Kids Manicure", "Kids Pedicure", "Polish Change"],
-  },
+const SHAPES = [
+  { shape: "square", name: "Square", about: "Straight sides, flat tip. Great short." },
+  { shape: "oval", name: "Oval", about: "Soft and rounded. Easy to live with." },
+  { shape: "almond", name: "Almond", about: "Slim, with a rounded point." },
+  { shape: "coffin", name: "Coffin", about: "Tapered, then cut flat. Also called ballerina." },
+  { shape: "stiletto", name: "Stiletto", about: "Long and sharp. Hard to ignore." },
 ]
 
 export function Services() {
   return (
-    <section
-      id="services"
-      className="scroll-mt-20 bg-secondary/40 py-20 md:py-28"
-    >
-      <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-medium uppercase tracking-[0.3em] text-primary">
-            Our Services
-          </p>
-          <h2 className="mt-4 text-balance font-serif text-4xl font-semibold text-foreground md:text-5xl">
-            Everything for your hands, feet & beauty
-          </h2>
-          <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
-            A full menu of pampering treatments and custom nail services,
-            performed by experienced technicians who care about the details.
-          </p>
+    <section id="services" className="section bg-ballet">
+      <div className="wrap">
+        <div className="services-grid">
+          <div className="services-intro">
+            <h2 className="display text-[clamp(3rem,6.500vw,5.750rem)]">What can we do for you?</h2>
+            <p className="mt-6 max-w-[26rem] text-lg">
+              Prices depend on the length, the shape and the design, so we&rsquo;d rather tell you than guess.{" "}
+              <a className="link" href={BUSINESS.phoneHref}>
+                Call {BUSINESS.phone}
+              </a>{" "}
+              for today&rsquo;s price.
+            </p>
+            <div className="mt-10 hidden max-w-[22rem] lg:block">
+              <SetTile id="16" sizes="414px" />
+            </div>
+          </div>
+
+          <div className="menu-list">
+            {SERVICES.map((service, index) => (
+              <details key={service.id} name="services" open={index === 0}>
+                <summary>
+                  <h3 className="display">{service.title}</h3>
+                </summary>
+                <div className="menu-panel">
+                  <p className="max-w-[34rem] text-lg">{service.summary}</p>
+                  <dl>
+                    {service.items.map((item) => (
+                      <div key={item.name}>
+                        <dt>{item.name}</dt>
+                        <dd>{item.about}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              </details>
+            ))}
+          </div>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {SERVICES.map((service) => {
-            const Icon = service.icon
-            return (
-              <div
-                key={service.title}
-                className="flex flex-col rounded-2xl border border-border/60 bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-md"
-              >
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                  <Icon className="h-6 w-6" />
+        <div className="shapes">
+          <div>
+            <h3 className="display text-4xl sm:text-5xl">Know your shape</h3>
+            <p className="mt-3 max-w-[20rem]">First time? These are the words to use. You can change your mind in the chair.</p>
+          </div>
+          <ul>
+            {SHAPES.map((item) => (
+              <li key={item.shape}>
+                <span className={`shape shape-${item.shape}`} style={{ clipPath: `url(#nail-${item.shape}-whole)` }} aria-hidden="true" />
+                <span>
+                  <strong>{item.name}</strong>
+                  {item.about}
                 </span>
-                <h3 className="mt-5 font-serif text-2xl font-semibold text-foreground">
-                  {service.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {service.description}
-                </p>
-                <ul className="mt-4 space-y-1.5 border-t border-border/60 pt-4">
-                  {service.items.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-center gap-2 text-sm text-foreground/80"
-                    >
-                      <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )
-          })}
-        </div>
-
-        <div className="mx-auto mt-12 max-w-3xl rounded-2xl border border-primary/20 bg-primary/5 p-6 text-center md:p-8">
-          <p className="font-serif text-lg italic leading-relaxed text-foreground md:text-xl">
-            &ldquo;Prices vary based on custom designs, lengths, and specific
-            client requests. Please consult with your technician.&rdquo;
-          </p>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

@@ -1,62 +1,37 @@
-import { Analytics } from '@vercel/analytics/next'
-import type { Metadata, Viewport } from 'next'
-import { Cormorant_Garamond, Jost } from 'next/font/google'
-import './globals.css'
+import { Analytics } from "@vercel/analytics/next"
+import type { Metadata, Viewport } from "next"
+import { Figtree, Gloock } from "next/font/google"
+import { SITE_URL } from "@/data/business"
+import "./globals.css"
 
-const cormorant = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-cormorant',
-  display: 'swap',
-})
+const gloock = Gloock({ subsets: ["latin"], weight: "400", variable: "--font-gloock", display: "swap" })
+const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree", display: "swap" })
 
-const jost = Jost({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600'],
-  variable: '--font-jost',
-  display: 'swap',
-})
+const title = "Passion Nail Spa | Nail Salon in District Heights, MD"
+const description =
+  "Nail salon on Silver Hill Rd in District Heights, MD. Manicures, pedicures, acrylics and custom nail art. Walk in seven days a week or call (301) 736-0001."
 
 export const metadata: Metadata = {
-  title: 'Passion Nail Spa | Custom Nail Art in District Heights, MD',
-  description:
-    'Passion Nail Spa in District Heights, MD specializes in high-quality custom nail designs, acrylics, manicures, and pedicures. Walk-ins welcome. Call to book: (301) 736-0001.',
-  generator: 'v0.app',
-  keywords: [
-    'nail salon',
-    'custom nail art',
-    'acrylic nails',
-    'manicure',
-    'pedicure',
-    'District Heights MD',
-    'Passion Nail Spa',
-  ],
-  openGraph: {
-    title: 'Passion Nail Spa | Custom Nail Art in District Heights, MD',
-    description:
-      'High-quality custom nail designs, acrylics, manicures, and pedicures. Walk-ins welcome.',
-    type: 'website',
-  },
+  metadataBase: new URL(SITE_URL),
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: { title, description, url: "/", siteName: "Passion Nail Spa", locale: "en_US", type: "website" },
+  twitter: { card: "summary_large_image", title, description },
 }
 
 export const viewport: Viewport = {
-  colorScheme: 'light',
-  themeColor: '#f7f0ea',
+  colorScheme: "light",
+  themeColor: "#6d0c24",
+  viewportFit: "cover",
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`light ${cormorant.variable} ${jost.variable} bg-background`}
-    >
-      <body className="font-sans antialiased">
+    <html lang="en" className={`${gloock.variable} ${figtree.variable}`}>
+      <body>
         {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
+        {process.env.NODE_ENV === "production" && <Analytics />}
       </body>
     </html>
   )

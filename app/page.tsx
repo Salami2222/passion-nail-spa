@@ -1,19 +1,33 @@
-import { SiteHeader } from "@/components/site-header"
-import { Hero } from "@/components/hero"
+import { ActionBar } from "@/components/action-bar"
 import { Gallery } from "@/components/gallery"
+import { Hero } from "@/components/hero"
+import { LooksProvider } from "@/components/looks"
+import { PolishPicker } from "@/components/polish-picker"
 import { Services } from "@/components/services"
-import { Visit } from "@/components/visit"
 import { SiteFooter } from "@/components/site-footer"
+import { SiteHeader } from "@/components/site-header"
+import { Story } from "@/components/story"
+import { StructuredData } from "@/components/structured-data"
+import { Visit } from "@/components/visit"
 
 export default function Page() {
   return (
-    <main className="min-h-screen bg-background">
+    <LooksProvider>
+      <StructuredData />
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
       <SiteHeader />
-      <Hero />
-      <Gallery />
-      <Services />
-      <Visit />
+      <main id="main">
+        <Hero />
+        <PolishPicker />
+        <Gallery />
+        <Services />
+        <Story />
+        <Visit />
+      </main>
       <SiteFooter />
-    </main>
+      <ActionBar />
+    </LooksProvider>
   )
 }

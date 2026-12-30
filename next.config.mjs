@@ -1,10 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  typescript: {
-    ignoreBuildErrors: true,
-  },
   images: {
-    unoptimized: true,
+    loader: "custom",
+    loaderFile: "./lib/image-loader.ts",
+    // Keep in step with WIDTHS in lib/image-loader.ts.
+    imageSizes: [240],
+    deviceSizes: [414],
   },
 }
 
