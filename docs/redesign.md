@@ -42,7 +42,7 @@ There are no pedicure, lash, waxing or salon interior photos in the archive that
 
 1. **The name.** This site says "Passion Nail Spa". The salon's printed menu, its promo graphics and at least one online directory say "Passion **Nails** Spa". Google rewards an exact match, so use whichever is on the storefront and the Google Business Profile.
 2. **Hours**, including holidays. They came from the old site and could not be checked elsewhere.
-3. **Salena.** The site credits Salena as the nail artist, based on the lettering on the original photos and the promo graphics. Confirm this, that Salena is happy to be named, and that Salena agrees to the lettering being removed.
+3. **Salena.** The site credits Salena as the nail artist, based on the lettering on the original photos and the promo graphics. Confirm this, and that Salena is happy to be named. Salena has agreed to the lettering being removed, as confirmed by the site owner on December 30, 2026.
 4. **Photo permission** from Salena and clients for website use.
 5. **What is included** in the Deluxe Spa Manicure and Paradise Pedicure. The site says to ask.
 6. **"Women, men and kids are all welcome"** comes from the menu cover ("For Ladies & Gentlemen") and the children's services.
