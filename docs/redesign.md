@@ -24,7 +24,9 @@ One motif carries the brand: **the nail shape**. It is the dot on the "i" in the
 
 ## Photo selection
 
-All 243 archive images were reviewed on contact sheets. 40 were chosen for sharpness, light, craft, and range of shape, length, color and skin tone. They are resized and converted to WebP, nothing else: no retouching, no enlargement, and signatures stay in.
+All 243 archive images were reviewed on contact sheets. 40 were chosen for sharpness, light, craft, and range of shape, length, color and skin tone. They are resized and converted to WebP, never enlarged.
+
+The "Salena" lettering has been removed from all 40 at the business's request. Only the pixels under and right beside the letters were repaired; everything else matches the original. The cleaned full-size copies are in `assets/portfolio-retouched/`, and the originals in `assets/facebook-previews/` are unchanged. No unlettered originals of these sets exist in the archive.
 
 Left out on purpose:
 
@@ -40,7 +42,7 @@ There are no pedicure, lash, waxing or salon interior photos in the archive that
 
 1. **The name.** This site says "Passion Nail Spa". The salon's printed menu, its promo graphics and at least one online directory say "Passion **Nails** Spa". Google rewards an exact match, so use whichever is on the storefront and the Google Business Profile.
 2. **Hours**, including holidays. They came from the old site and could not be checked elsewhere.
-3. **Salena.** The site says Salena is the artist who signs the photos, based on the signatures and promo graphics. Confirm this, and that Salena is happy to be named.
+3. **Salena.** The site credits Salena as the nail artist, based on the lettering on the original photos and the promo graphics. Confirm this, that Salena is happy to be named, and that Salena agrees to the lettering being removed.
 4. **Photo permission** from Salena and clients for website use.
 5. **What is included** in the Deluxe Spa Manicure and Paradise Pedicure. The site says to ask.
 6. **"Women, men and kids are all welcome"** comes from the menu cover ("For Ladies & Gentlemen") and the children's services.

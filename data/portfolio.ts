@@ -5,7 +5,9 @@
  * To add a photo:
  *   1. Drop the original into assets/facebook-previews/ (bigger is better).
  *   2. Add an entry below with the next free id and `source` set to its filename.
- *   3. Run `npm run photos` to create the web versions.
+ *   3. If the photo has lettering on it, save a cleaned copy as
+ *      assets/portfolio-retouched/<name in `image`>.png. The original stays as is.
+ *   4. Run `npm run photos` to create the web versions.
  *
  * `id` is the number customers read out to a nail tech ("I like set 12") and
  * is part of shared links, so never reuse or renumber one. The order of this
@@ -46,7 +48,7 @@ export type NailSet = {
   styles: StyleId[]
   /** Which polish tips in "Pick your polish" bring this set up. */
   shades: ShadeId[]
-  /** Original file in assets/facebook-previews/. */
+  /** Untouched original in assets/facebook-previews/. */
   source: string
 }
 

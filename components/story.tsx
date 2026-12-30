@@ -17,9 +17,7 @@ export function Story() {
               Or the dress. Or the birthday theme, the team colors, the one pink you&rsquo;ve worn since high school. Show
               us what you have in mind and we&rsquo;ll work out the shape, the length and the details with you.
             </p>
-            <p>
-              You&rsquo;ll see a name on almost every photo here: Salena. That&rsquo;s the artist, signing finished work.
-            </p>
+            <p>The nail art in these photos is by Salena.</p>
             <p>
               Not after anything fancy? A neat, glossy, one-color set gets the same attention. Women, men and kids are all
               welcome.

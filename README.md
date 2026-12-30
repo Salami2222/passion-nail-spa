@@ -40,7 +40,10 @@ today. Call first." It never guesses that the salon is open.
 1. Put the original in `assets/facebook-previews/`. Bigger is better: the
    current ones are only 414 pixels wide, which limits how large they can be shown.
 2. Add an entry at the end of `PORTFOLIO` in `data/portfolio.ts` with the next number.
-3. Run `npm run photos` (Node 22.18 or newer) and commit the new files.
+3. If the photo has lettering on it, save a cleaned copy in
+   `assets/portfolio-retouched/`, named like the others. The site uses that
+   copy; the original stays untouched.
+4. Run `npm run photos` (Node 22.18 or newer) and commit the new files.
 
 Never reuse a number. Customers read them out, and shared links point to them.
 If larger originals become available, also raise `WIDTHS` in
