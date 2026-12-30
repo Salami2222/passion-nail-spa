@@ -1,48 +1,68 @@
-import { Phone, MapPin } from "lucide-react"
-import { FaFacebookF } from "react-icons/fa"
+import { NAV } from "@/components/nav"
+import { Wordmark } from "@/components/wordmark"
+import { BUSINESS, HOLIDAY_NOTE } from "@/data/business"
+import { SHADES } from "@/data/portfolio"
+import { weekTable } from "@/lib/hours"
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border/60 bg-secondary/40">
-      <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-5 py-12 text-center md:px-8">
-        <div className="flex flex-col leading-none">
-          <span className="font-serif text-2xl font-semibold tracking-wide text-foreground">
-            Passion
-          </span>
-          <span className="text-[0.65rem] uppercase tracking-[0.35em] text-primary">
-            Nail Spa
-          </span>
-        </div>
-
-        <div className="flex flex-col items-center gap-2 text-sm text-muted-foreground sm:flex-row sm:gap-6">
-          <a
-            href="tel:+13017360001"
-            className="inline-flex items-center gap-2 transition-colors hover:text-primary"
-          >
-            <Phone className="h-4 w-4" />
-            (301) 736-0001
+    <>
+      <section className="closing" aria-labelledby="closing-title">
+        <div className="wrap">
+          <h2 id="closing-title" className="display text-[clamp(2.500rem,5vw,4.500rem)]">
+            Ready for your next set?
+          </h2>
+          <a href={BUSINESS.phoneHref} className="display closing-phone">
+            {BUSINESS.phone}
           </a>
-          <a
-            href="https://www.facebook.com/KimsPassionateNails"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 transition-colors hover:text-primary"
-            aria-label="Facebook"
-          >
-            <FaFacebookF className="h-4 w-4" />
-            Facebook
-          </a>
-          <span className="inline-flex items-center gap-2">
-            <MapPin className="h-4 w-4" />
-            5756 Silver Hill Rd, District Heights, MD 20747
-          </span>
+          <p className="mt-4 text-lg">Call for a time, or walk in. We&rsquo;re open seven days a week.</p>
         </div>
+        <div className="closing-tips" aria-hidden="true">
+          {SHADES.map((shade) => (
+            <span key={shade.id} className="tip-nail" style={{ background: shade.polish }} />
+          ))}
+        </div>
+      </section>
 
-        <p className="text-xs text-muted-foreground/80">
-          &copy; {new Date().getFullYear()} Passion Nail Spa. All rights
-          reserved.
-        </p>
-      </div>
-    </footer>
+      <footer className="footer">
+        <div className="wrap footer-grid">
+          <Wordmark className="w-[13rem]" />
+          <address className="not-italic">
+            {BUSINESS.street}
+            <br />
+            {BUSINESS.city}, {BUSINESS.state} {BUSINESS.zip}
+            <br />
+            <a className="link" href={BUSINESS.phoneHref}>
+              {BUSINESS.phone}
+            </a>
+          </address>
+          <p>
+            {weekTable().map((row) => (
+              <span key={row.label} className="block">
+                {row.label}, {row.time}
+              </span>
+            ))}
+            <span className="mt-3 block max-w-[17rem]">{HOLIDAY_NOTE}</span>
+          </p>
+          <nav aria-label="Footer">
+            <ul>
+              {NAV.map((item) => (
+                <li key={item.href}>
+                  <a className="footer-link" href={item.href}>
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a className="footer-link" href={BUSINESS.facebook} target="_blank" rel="noopener noreferrer">
+                  Facebook
+                </a>
+              </li>
+            </ul>
+          </nav>
+          <p className="footer-legal">&copy; {new Date().getFullYear()} {BUSINESS.name}</p>
+        </div>
+      </footer>
+    </>
   )
 }

@@ -1,96 +1,94 @@
-import Image from "next/image"
+"use client"
 
-const GALLERY = [
-  {
-    src: "/images/gallery-1.png",
-    title: "Luxe & Jeweled",
-    caption: "Chrome finishes, gold charms, and hand-set crystals.",
-  },
-  {
-    src: "/images/gallery-4.png",
-    title: "Seasonal Statements",
-    caption: "Festive florals, marble, and gilded detailing.",
-  },
-  {
-    src: "/images/gallery-2.png",
-    title: "Art & Character",
-    caption: "3D florals, playful prints, and themed designs.",
-  },
-  {
-    src: "/images/gallery-3.png",
-    title: "Color & Ombré",
-    caption: "Bold ombrés, French tips, and custom lettering.",
-  },
-]
+import { useState } from "react"
+import { flushSync } from "react-dom"
+import { SetTile } from "@/components/set-tile"
+import { BUSINESS } from "@/data/business"
+import { PORTFOLIO, STYLE_FILTERS, type StyleId } from "@/data/portfolio"
+
+// How many sets show before "See all". CSS trims phones to PHONE_FIRST.
+const FIRST = 15
+const PHONE_FIRST = 9
+// Which tiles in each run of 15 are double size, so the wall never looks like a plain grid.
+const LARGE = new Set([0, 3, 8])
+
+/** Cross-fades the change where the browser can, and just changes where it can't. */
+function withTransition(update: () => void) {
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  if (calm || !document.startViewTransition) return update()
+  document.startViewTransition(() => flushSync(update))
+}
 
 export function Gallery() {
+  const [style, setStyle] = useState<StyleId | "all">("all")
+  const [showAll, setShowAll] = useState(false)
+
+  const matches = PORTFOLIO.filter((set) => style === "all" || set.styles.includes(style))
+  const ids = matches.map((set) => set.id)
+  const visible = showAll ? ids : ids.slice(0, FIRST)
+
   return (
-    <section id="gallery" className="scroll-mt-20 bg-background py-20 md:py-28">
-      <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-medium uppercase tracking-[0.3em] text-primary">
-            Portfolio
-          </p>
-          <h2 className="mt-4 text-balance font-serif text-4xl font-semibold text-foreground md:text-5xl">
-            A gallery of custom creations
-          </h2>
-          <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
-            Every set is designed around you. Browse a selection of the styles,
-            textures, and finishes our artists love to create.
+    <section id="sets" className="section bg-porcelain">
+      <div className="wrap">
+        <div className="gallery-head">
+          <h2 className="display text-[clamp(3rem,8vw,7rem)]">Find your next set.</h2>
+          <p className="max-w-[25rem] text-lg">
+            Every photo is real work from our tables. Heart the ones you like, then show us your list, or just tell us
+            the number.
           </p>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2">
-          {GALLERY.map((item) => (
-            <figure
-              key={item.src}
-              className="group relative overflow-hidden rounded-3xl border border-border/60 bg-card shadow-sm"
+        <div className="filters" role="group" aria-label="Filter sets by style">
+          {STYLE_FILTERS.map((filter) => (
+            <button
+              key={filter.id}
+              type="button"
+              className="filter"
+              aria-pressed={style === filter.id}
+              onClick={() =>
+                withTransition(() => {
+                  setStyle(filter.id)
+                  setShowAll(false)
+                })
+              }
             >
-              <div className="relative aspect-square overflow-hidden">
-                <Image
-                  src={item.src || "/placeholder.svg"}
-                  alt={item.title + " nail art collection"}
-                  fill
-                  sizes="(max-width: 640px) 100vw, 50vw"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-transparent to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-90" />
-              </div>
-              <figcaption className="absolute inset-x-0 bottom-0 translate-y-2 p-6 opacity-95 transition-transform duration-500 group-hover:translate-y-0">
-                <h3 className="font-serif text-2xl font-semibold text-background">
-                  {item.title}
-                </h3>
-                <p className="mt-1 max-w-xs text-sm leading-relaxed text-background/85">
-                  {item.caption}
-                </p>
-              </figcaption>
-            </figure>
+              {filter.label}
+            </button>
           ))}
         </div>
-
-        <p className="mt-10 text-center text-sm text-muted-foreground">
-          Have a design in mind?{" "}
-          <a
-            href="tel:+13017360001"
-            className="font-medium text-primary underline-offset-4 hover:underline"
-          >
-            Call us
-          </a>{" "}
-          and bring your inspiration — we&apos;ll make it happen.
+        <p className="sr-only" aria-live="polite">
+          {ids.length} sets
         </p>
 
-        <p className="mt-2 text-center text-sm text-muted-foreground">
-          Check out more nail designs on our{" "}
-          <a
-            href="https://www.facebook.com/KimsPassionateNails"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-medium text-primary underline-offset-4 hover:underline"
-          >
-            Facebook page
+        <div className="wall" data-all={showAll || undefined}>
+          {visible.map((id, index) => {
+            const large = LARGE.has(index % 15)
+            return (
+              <SetTile
+                key={id}
+                id={id}
+                among={ids}
+                className={large ? "tile-large" : ""}
+                sizes={large ? "414px" : "240px"}
+              />
+            )
+          })}
+        </div>
+
+        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+          {!showAll && ids.length > PHONE_FIRST && (
+            <button
+              type="button"
+              className={`btn btn-solid ${ids.length <= FIRST ? "sm:hidden" : ""}`}
+              onClick={() => withTransition(() => setShowAll(true))}
+            >
+              See all {ids.length} sets
+            </button>
+          )}
+          <a className="link inline-flex min-h-11 items-center" href={BUSINESS.facebook} target="_blank" rel="noopener noreferrer">
+            More on our Facebook page
           </a>
-          .
-        </p>
+        </div>
       </div>
     </section>
   )

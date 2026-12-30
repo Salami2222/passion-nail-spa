@@ -1,18 +1,18 @@
 "use client"
 
-import { useEffect, useState } from "react"
-import { Phone, Menu, X } from "lucide-react"
-import { cn } from "@/lib/utils"
-
-const NAV_LINKS = [
-  { label: "Gallery", href: "#gallery" },
-  { label: "Services", href: "#services" },
-  { label: "Visit Us", href: "#visit" },
-]
+import { useEffect, useRef, useState } from "react"
+import { Close, Heart } from "@/components/icons"
+import { useLooks } from "@/components/looks"
+import { NAV } from "@/components/nav"
+import { Wordmark } from "@/components/wordmark"
+import { BUSINESS } from "@/data/business"
+import { useSaved } from "@/lib/saved"
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false)
-  const [open, setOpen] = useState(false)
+  const menu = useRef<HTMLDialogElement>(null)
+  const { openSaved } = useLooks()
+  const saved = useSaved()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -22,77 +22,74 @@ export function SiteHeader() {
   }, [])
 
   return (
-    <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-        scrolled
-          ? "border-b border-border/60 bg-background/85 backdrop-blur-md"
-          : "bg-transparent",
-      )}
-    >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 md:px-8">
-        <a href="#home" className="flex flex-col leading-none">
-          <span className="font-serif text-xl font-semibold tracking-wide text-foreground md:text-2xl">
-            Passion
-          </span>
-          <span className="text-[0.65rem] uppercase tracking-[0.35em] text-primary">
-            Nail Spa
-          </span>
+    <header className="site-header" data-scrolled={scrolled || undefined}>
+      <div className="wrap flex h-full items-center justify-between gap-4">
+        <a href="#top" className="-m-2 p-2" aria-label="Passion Nails Spa, back to top">
+          <Wordmark className="h-[2.750rem] w-auto lg:h-[3.250rem]" />
         </a>
 
-        <nav className="hidden items-center gap-9 md:flex">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm font-medium text-foreground/70 transition-colors hover:text-primary"
-            >
-              {link.label}
-            </a>
-          ))}
-          <a
-            href="tel:+13017360001"
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-sm transition-transform hover:scale-[1.03]"
-          >
-            <Phone className="h-4 w-4" />
-            (301) 736-0001
-          </a>
-        </nav>
-
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          className="inline-flex items-center justify-center rounded-md p-2 text-foreground md:hidden"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-        >
-          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </button>
-      </div>
-
-      {open && (
-        <div className="border-t border-border/60 bg-background/95 backdrop-blur-md md:hidden">
-          <nav className="mx-auto flex max-w-6xl flex-col gap-1 px-5 py-4">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="rounded-md px-2 py-3 text-base font-medium text-foreground/80 transition-colors hover:bg-secondary hover:text-primary"
-              >
-                {link.label}
+        <div className="flex items-center gap-1 sm:gap-3 lg:gap-8">
+          <nav aria-label="Main" className="hidden gap-8 lg:flex">
+            {NAV.map((item) => (
+              <a key={item.href} href={item.href} className="nav-link">
+                {item.label}
               </a>
             ))}
-            <a
-              href="tel:+13017360001"
-              className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-base font-medium text-primary-foreground"
-            >
-              <Phone className="h-4 w-4" />
-              Call (301) 736-0001
-            </a>
           </nav>
+          <button
+            type="button"
+            className="nav-link min-w-11 justify-center gap-2 px-2"
+            onClick={openSaved}
+            aria-label={`Saved sets, ${saved.length}`}
+          >
+            <Heart filled={saved.length > 0} />
+            <span className="hidden sm:inline">Saved</span>
+            {saved.length > 0 && <span className="tabular-nums">{saved.length}</span>}
+          </button>
+          <a href={BUSINESS.phoneHref} className="btn btn-header hidden md:inline-flex">
+            Call to book
+          </a>
+          <button
+            type="button"
+            className="nav-link px-2 lg:hidden"
+            aria-haspopup="dialog"
+            onClick={() => menu.current?.showModal()}
+          >
+            Menu
+          </button>
         </div>
-      )}
+      </div>
+
+      <dialog ref={menu} className="sheet menu" aria-label="Menu">
+        <nav aria-label="Menu" className="flex flex-col gap-2">
+          {NAV.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="display py-2 text-[2.900rem]"
+              onClick={() => menu.current?.close()}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+        <div className="mt-auto flex flex-col gap-3">
+          <a href={BUSINESS.phoneHref} className="btn btn-pink">
+            Call {BUSINESS.phone}
+          </a>
+          <a href={BUSINESS.directions} target="_blank" rel="noopener noreferrer" className="btn btn-line">
+            Get directions
+          </a>
+        </div>
+        <button
+          type="button"
+          className="round sheet-close"
+          onClick={() => menu.current?.close()}
+          aria-label="Close menu"
+        >
+          <Close />
+        </button>
+      </dialog>
     </header>
   )
 }
